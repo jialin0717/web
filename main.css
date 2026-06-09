@@ -1,0 +1,213 @@
+/* 
+   main.css - CyberPulse 核心样式表
+   包含：全局导航、视频背景处理、播放器交互逻辑
+*/
+
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff00ff;
+    --glass-bg: rgba(0, 0, 0, 0.7);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 1. 全局基础设置 */
+body {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #000;
+    overflow-x: hidden;
+}
+
+/* 2. 背景视频与遮罩 (针对主页) */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -2;
+    filter: brightness(0.35) contrast(1.2); /* 降低亮度确保文字清晰 */
+    object-fit: cover;
+}
+
+.cyber-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 赛博朋克扫描线效果 */
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* 3. 统一导航栏样式[cite: 2] */
+.cyber-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--neon-cyan);
+    box-sizing: border-box;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.nav-links a.logout {
+    color: var(--neon-pink);
+}
+
+/* 4. 主页 Hero 区域[cite: 5] */
+.hero {
+    padding: 220px 10% 100px;
+    position: relative;
+}
+
+.welcome-text {
+    font-size: 7rem;
+    margin: 0;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: white;
+    text-shadow: 0 0 30px var(--neon-cyan), 0 0 60px var(--neon-pink);
+    letter-spacing: -2px;
+}
+
+.status {
+    color: var(--neon-cyan);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    letter-spacing: 3px;
+}
+
+/* 5. 播放页专用样式 (针对 player.html) */
+.player-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 140px 50px 50px;
+    gap: 80px;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* 圆形封面核心修复 */
+.circle-art {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 4px solid var(--neon-cyan);
+    box-shadow: 0 0 25px var(--neon-cyan);
+    overflow: hidden; /* 确保图片不超出圆形 */
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: neon-pulse 3s infinite alternate;
+}
+
+.circle-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 关键：确保外部 API 获取的图片能完美填充圆形 */
+}
+
+@keyframes neon-pulse {
+    from { box-shadow: 0 0 15px var(--neon-cyan); transform: scale(1); }
+    to { box-shadow: 0 0 40px var(--neon-cyan), 0 0 20px var(--neon-pink); transform: scale(1.02); }
+}
+
+/* 6. 评论区样式优化 (图片4样式) */
+.comment-box {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    width: 500px;
+    border-radius: 4px;
+}
+
+.comment-box h3 {
+    color: var(--neon-pink);
+    margin-top: 0;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+}
+
+.comment-box input, .comment-box textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    color: white;
+    padding: 12px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.comment-box input:focus, .comment-box textarea:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--neon-pink);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #d400d4;
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* 7. 响应式微调 */
+@media (max-width: 900px) {
+    .player-container {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 100px;
+    }
+    .welcome-text {
+        font-size: 4rem;
+    }
+}

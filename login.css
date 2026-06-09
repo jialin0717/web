@@ -1,0 +1,95 @@
+/* login.css */
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff00ff;
+    --bg-purple: #0f0524; /* 深紫色背景 */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-purple);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 50px 40px;
+    width: 380px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.neon-title {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 15px var(--neon-cyan);
+    font-size: 2rem;
+    letter-spacing: 5px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.input-group label {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #ccc;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.input-group input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    border-bottom: 1px solid var(--neon-pink);
+    padding: 12px;
+    margin-bottom: 25px;
+    color: white;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--neon-cyan);
+}
+
+.cyber-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.cyber-btn:hover {
+    background: var(--neon-cyan);
+    color: black;
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.switch-link {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.switch-link span {
+    color: var(--neon-cyan);
+    cursor: pointer;
+    text-decoration: underline;
+}

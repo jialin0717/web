@@ -1,0 +1,158 @@
+/* =========================================
+   1. 核心变量与基础设置
+   ========================================= */
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff00ff;
+    --bg-dark: #050505;
+    --glass: rgba(0, 0, 0, 0.85);
+    --transition: 0.3s ease;
+}
+
+body, html {
+    margin: 0; padding: 0;
+    font-family: 'Courier New', monospace;
+    background: var(--bg-dark);
+    color: white;
+    overflow-x: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* =========================================
+   2. 全屏背景与导航[cite: 17]
+   ========================================= */
+.full-screen-bg {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2; background: #000;
+}
+
+#bg-video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.3) contrast(1.2);
+}
+
+.video-overlay {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, transparent 0px, rgba(0,0,0,0.1) 1px, transparent 2px);
+    z-index: -1;
+}
+
+.cyber-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 50px; background: rgba(0, 0, 0, 0.8);
+    border-bottom: 2px solid var(--neon-cyan);
+    position: sticky; top: 0; z-index: 100;
+}
+
+/* =========================================
+   3. 音乐展示网格 (正方形模块关键代码)[cite: 17]
+   ========================================= */
+#main-content { padding: 40px; position: relative; z-index: 1; }
+
+.section-title {
+    color: var(--neon-pink);
+    border-left: 5px solid var(--neon-pink);
+    padding-left: 15px; margin: 40px 0 20px;
+    text-transform: uppercase; letter-spacing: 2px;
+}
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* 响应式列 */
+    gap: 20px;
+    padding-bottom: 50px;
+}
+
+.music-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* 强制 1:1 正方形 */
+    border: 1px solid var(--neon-cyan);
+    background: #000;
+    cursor: pointer;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.music-card:hover {
+    box-shadow: 0 0 20px var(--neon-cyan);
+    transform: scale(1.03);
+    border-color: var(--neon-pink);
+}
+
+.music-card img {
+    width: 100%; height: 100%;
+    object-fit: cover; /* 保证图片填满且不变形 */
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.music-card:hover img { opacity: 1; }
+
+.card-info {
+    position: absolute; bottom: 0; width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px; box-sizing: border-box;
+    border-top: 1px solid var(--neon-cyan);
+}
+
+.track-name { font-size: 0.8rem; color: var(--neon-cyan); text-align: center; margin: 0; }
+
+/* =========================================
+   4. 播放器容器布局
+   ========================================= */
+.player-container {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; padding: 20px;
+}
+
+.main-wrapper {
+    display: flex; gap: 40px; background: var(--glass);
+    padding: 40px; border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+    max-width: 1000px; width: 100%;
+}
+
+.player-left { flex: 1; text-align: center; }
+
+#big-cover {
+    width: 300px; height: 300px;
+    object-fit: cover;
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 20px var(--neon-pink);
+    margin-bottom: 20px;
+}
+
+.controls-box { margin: 25px 0; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 5px; }
+
+.play-btn {
+    background: transparent; border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan); font-size: 1.5rem; padding: 10px 25px;
+    cursor: pointer; transition: 0.3s;
+}
+
+.play-btn:hover { background: var(--neon-cyan); color: #000; }
+
+.comment-section { flex: 1; border-left: 1px solid rgba(0, 243, 255, 0.3); padding-left: 40px; }
+
+.neon-text { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); margin-top: 0; }
+
+#comment-list { height: 300px; overflow-y: auto; margin-bottom: 20px; border-bottom: 1px solid #333; }
+
+#c-text {
+    width: 100%; height: 80px; background: #000; border: 1px solid var(--neon-cyan);
+    color: white; padding: 10px; box-sizing: border-box; resize: none;
+}
+
+.send-btn {
+    width: 100%; margin-top: 10px; background: var(--neon-pink); border: none;
+    color: white; padding: 10px; cursor: pointer; font-weight: bold;
+}
+
+.back-link { display: block; margin-top: 20px; color: var(--neon-cyan); text-decoration: none; font-size: 0.8rem; }
+
+

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberPulse | Entrance</title>
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+    <div class="cyber-background"></div> <!-- 背景装饰层 -->
+    
+    <div class="container">
+        <!-- 登录框 -->
+        <section id="login-box" class="glass-card">
+            <h2 class="neon-title">LOGIN</h2>
+            <div class="input-group">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-pass" placeholder="Password" required>
+            </div>
+            <!-- 修改：调用登录函数 -->
+            <button class="cyber-btn" onclick="handleLogin()">ENTER SYSTEM</button>
+            <p class="switch-link">New Pilot? <span onclick="toggleAuth()">Create Identity</span></p>
+        </section>
+
+        <!-- 注册框 (初始隐藏) -->
+        <section id="register-box" class="glass-card" style="display: none;">
+            <h2 class="neon-title">REGISTER</h2>
+            <div class="input-group">
+                <input type="text" id="reg-user" placeholder="Pilot Name" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-pass" placeholder="Access Code" required>
+            </div>
+            <button class="cyber-btn" onclick="handleRegister()">INITIALIZE ID</button>
+            <p class="switch-link">Legacy User? <span onclick="toggleAuth()">Return to Login</span></p>
+        </section>
+    </div>
+
+    <script>
+        // 切换登录/注册表单显示[cite: 15]
+        function toggleAuth() {
+            const l = document.getElementById('login-box');
+            const r = document.getElementById('register-box');
+            if (l.style.display === 'none') {
+                l.style.display = 'block';
+                r.style.display = 'none';
+            } else {
+                l.style.display = 'none';
+                r.style.display = 'block';
+            }
+        }
+
+        // 处理真实登录逻辑
+        async function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-pass').value;
+
+            if (!email || !password) return alert("Please fill out the credentials completely.");
+
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            if (response.ok) {
+                window.location.href = '/main'; // 登录成功跳转
+            } else {
+                const err = await response.json();
+                alert(err.message || "Login verification failed");
+            }
+        }
+
+        // 处理真实注册逻辑
+        async function handleRegister() {
+            const username = document.getElementById('reg-user').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-pass').value;
+
+            if (!username || !email || !password) return alert("Registration information is incomplete");
+
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password })
+            });
+
+            if (response.ok) {
+                alert("Identity initialization successful, please log in!");
+                toggleAuth(); // 返回登录界面
+            } else {
+                const err = await response.json();
+                alert(err.message || "Registration conflict or system error");
+            }
+        }
+    </script>
+</body>
+</html>

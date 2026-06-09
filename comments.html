@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberPulse | Logs</title>
+    <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+    <nav class="cyber-nav">
+        <div class="logo">CYBERPULSE</div>
+        <div class="nav-links">
+            <a href="/main">Home</a>
+             <a href="/recommend">Recommendation</a>
+            <a href="/comments" class="active">Comments</a>
+            <a href="/logout">LOGOUT</a>
+        </div>
+    </nav>
+
+
+    <main style="max-width: 800px; margin: 120px auto; padding: 20px;">
+        <h2 style="color: var(--neon-cyan); border-bottom: 2px solid; margin-bottom: 20px;">SYSTEM_DATABASE_LOGS</h2>
+        <div id="comments-feed">正在同步数据...</div>
+    </main>
+
+
+    <!-- AI 浮窗 HTML -->
+<div class="ai-chat-global" style="position: fixed; right: 20px; bottom: 20px; z-index: 9999;">
+    <div id="chat-win" style="width: 280px; height: 350px; background: rgba(10, 10, 20, 0.95); border: 1px solid #ff00ff; display: none; flex-direction: column; margin-bottom: 10px; backdrop-filter: blur(10px); box-shadow: 0 0 15px #ff00ff;">
+        <div style="background: #ff00ff; color: #fff; padding: 5px 10px; font-size: 12px;">CYBERCORE_v1.0</div>
+        <div id="chat-content" style="flex: 1; overflow-y: auto; padding: 10px; color: #00f2ff; font-family: monospace; font-size: 13px;"></div>
+        <input type="text" id="chat-input" placeholder="输入指令..." style="background: transparent; border: none; border-top: 1px solid #ff00ff; color: #fff; padding: 10px; outline: none;">
+    </div>
+    <div id="ai-btn" onclick="toggleChat()" style="width: 55px; height: 55px; background: #ff00ff; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; box-shadow: 0 0 20px #ff00ff; transition: 0.3s;">AI</div>
+</div>
+
+
+    <script>
+
+
+
+
+        async function loadComments() {
+            const feed = document.getElementById('comments-feed');
+            try {
+                const response = await fetch('/api/get_comments');
+                const comments = await response.json();
+                
+                if (comments.length === 0) {
+                    feed.innerHTML = "<p style='color: #666;'>NO LOGS FOUND.</p>";
+                    return;
+                }
+
+                feed.innerHTML = comments.map(c => `
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; margin-bottom: 10px; border-left: 4px solid var(--neon-pink);">
+                        <small style="color: var(--neon-cyan);">[USER: ${c.username}]</small> 
+                        <p style="color: white; margin-top: 5px;">${c.content}</p>
+                        <small style="color: #444; font-size: 0.7rem;">MID: ${c.music_id} | TIME: ${c.timestamp}</small>
+                    </div>
+                `).join('');
+            } catch (e) { 
+                feed.innerHTML = "<span style='color: red;'>FETCH ERROR: DATABASE LOCKED</span>"; 
+            }
+        }
+        window.onload = loadComments;
+
+
+         // --- AI 聊天窗交互逻辑 ---
+
+// 1. 切换窗口显示/隐藏
+function toggleChat() {
+    const chatWin = document.getElementById('chat-win');
+    // 如果当前是隐藏的，就显示；如果是显示的，就隐藏
+    if (chatWin.style.display === 'none' || chatWin.style.display === '') {
+        chatWin.style.display = 'flex';
+        // 第一次打开时显示欢迎语
+        const content = document.getElementById('chat-content');
+        if (content.innerHTML === "") {
+            content.innerHTML = `<div style="margin-bottom:10px; color:#ff00ff;">[SYSTEM]: CyberCore v1.0 is connected. Please enter the command. ..</div>`;
+        }
+    } else {
+        chatWin.style.display = 'none';
+    }
+}
+
+// 2. 发送消息逻辑
+async function sendChat() {
+    const input = document.getElementById('chat-input');
+    const content = document.getElementById('chat-content');
+    const message = input.value.trim();
+
+    if (message === "") return;
+
+    // 1. 显示用户消息
+    content.innerHTML += `<div style="margin-bottom:10px; color:#fff;">> ${message}</div>`;
+    input.value = "";
+    content.scrollTop = content.scrollHeight;
+
+    // 2. 显示加载状态
+    const loadingId = "loading-" + Date.now();
+    content.innerHTML += `<div id="${loadingId}" style="margin-bottom:10px; color:#ff00ff;">[SYSTEM]: Linking DeepSeek neurons. ..</div>`;
+
+    try {
+        // 3. 请求后端 API
+        const response = await fetch('/api/ai_chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+        
+        // 移除加载提示
+        document.getElementById(loadingId).remove();
+
+        if (data.reply) {
+            // 4. 显示 AI 真实回复
+            content.innerHTML += `<div style="margin-bottom:10px; color:#00f2ff;">> AI: ${data.reply}</div>`;
+        } else {
+            content.innerHTML += `<div style="margin-bottom:10px; color:red;">[ERROR]: Communication link interruption</div>`;
+        }
+    } catch (error) {
+        document.getElementById(loadingId).remove();
+        content.innerHTML += `<div style="margin-bottom:10px; color:red;">[ERROR]: 无法访问核心服务器//Unable to access the core server</div>`;
+    }
+    
+    content.scrollTop = content.scrollHeight;
+}
+
+// 3. 绑定回车键发送
+document.addEventListener('DOMContentLoaded', () => {
+    const chatInput = document.getElementById('chat-input');
+    if (chatInput) {
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendChat();
+            }
+        });
+    }
+});
+    </script>
+
+
+</body>
+</html>
